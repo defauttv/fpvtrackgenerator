@@ -25,8 +25,8 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # Runner-образы Ubuntu уже содержат Android SDK + platform 34 + build-tools,
+      # поэтому отдельная установка не нужна (setup-android падал на удалённом пакете 'tools').
 
       - name: Install dependencies
         run: npm ci
