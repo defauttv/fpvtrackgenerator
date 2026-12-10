@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FPV Track Generator</string>
+    <string name="title_activity_main">FPV Track Generator</string>
+    <string name="package_name">com.fpvtrackgenerator.app</string>
+    <string name="custom_url_scheme">com.fpvtrackgenerator.app</string>
+</resources>

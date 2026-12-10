@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #05080c;
+  color: #e2f4ff;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Тонкий скроллбар в стиле OSD */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: #0b1118;
+}
+*::-webkit-scrollbar-thumb {
+  background: #1e3247;
+  border-radius: 3px;
+}
+
+@layer components {
+  .osd-panel {
+    @apply rounded-lg border border-osd-border bg-osd-panel/90 shadow-[0_0_18px_rgba(34,211,238,0.08)];
+  }
+  .osd-btn {
+    @apply select-none rounded-md border border-osd-border bg-osd-card px-3 py-2 text-sm font-semibold text-[#e2f4ff] transition active:scale-[0.97];
+  }
+  .osd-btn-primary {
+    @apply osd-btn border-osd-accent/60 bg-osd-accent/15 text-osd-accent hover:bg-osd-accent/25;
+  }
+  .osd-chip {
+    @apply select-none rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95;
+  }
+  .osd-chip-off {
+    @apply osd-chip border-osd-border bg-osd-card text-osd-dim;
+  }
+  .osd-chip-on {
+    @apply osd-chip border-osd-accent bg-osd-accent/20 text-osd-accent shadow-[0_0_10px_rgba(34,211,238,0.25)];
+  }
+  .osd-label {
+    @apply mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-osd-dim;
+  }
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
